@@ -10,6 +10,7 @@ import {
   Button,
 } from "@mui/material";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import GitHubIcon from "@mui/icons-material/GitHub";
 import { brown } from "@mui/material/colors";
 import { products } from "../../view/utils/catalogo";
 import { addToCart } from "../../view/utils/card";
@@ -17,7 +18,6 @@ import { addToCart } from "../../view/utils/card";
 export const Content = () => {
   return (
     <Box sx={{ backgroundColor: "#f5f1ea", minHeight: "100vh" }}>
-      {/* HERO */}
       <Box
         sx={{
           height: "400px",
@@ -53,7 +53,6 @@ export const Content = () => {
       </Box>
 
       <Container maxWidth="lg" sx={{ py: 6 }}>
-        {/* TITULO */}
         <Typography
           variant="h4"
           sx={{
@@ -66,7 +65,6 @@ export const Content = () => {
           Productos Destacados
         </Typography>
 
-        {/* GRID */}
         <Box
           sx={{
             display: "grid",
@@ -96,7 +94,6 @@ export const Content = () => {
                 },
               }}
             >
-              {/* IMAGEN */}
               <CardMedia
                 component="img"
                 image={`${product.image}?auto=format&fit=crop&w=400&q=80`}
@@ -107,7 +104,6 @@ export const Content = () => {
                 }}
               />
 
-              {/* INFO */}
               <CardContent
                 sx={{
                   flexGrow: 1,
@@ -135,7 +131,6 @@ export const Content = () => {
                 </Typography>
               </CardContent>
 
-              {/* BOTON */}
               <CardActions sx={{ p: 2 }}>
                 <Button
                   fullWidth
@@ -157,6 +152,65 @@ export const Content = () => {
               </CardActions>
             </Card>
           ))}
+        </Box>
+
+        <Box
+          sx={{
+            mt: 8,
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
+          <Card
+            sx={{
+              width: 380,
+              borderRadius: 4,
+              boxShadow: 6,
+              textAlign: "center",
+              p: 2,
+              transition: "0.3s",
+              "&:hover": {
+                transform: "translateY(-5px)",
+                boxShadow: 10,
+              },
+            }}
+          >
+            <CardContent>
+              <GitHubIcon sx={{ fontSize: 50, mb: 1 }} />
+
+              <Typography
+                variant="h6"
+                sx={{
+                  fontWeight: "bold",
+                  mb: 1,
+                }}
+              >
+                Ver Repositorio del Proyecto
+              </Typography>
+
+              <Typography sx={{ mb: 2 }}>
+                Explora el código fuente completo en GitHub
+              </Typography>
+
+              <Button
+                variant="contained"
+                startIcon={<GitHubIcon />}
+                href="https://github.com/Emmanueldor8/Cafe-Express"
+                target="_blank"
+                sx={{
+                  backgroundColor: "#24292e",
+                  textTransform: "none",
+                  fontWeight: "bold",
+                  borderRadius: 3,
+                  "&:hover": {
+                    backgroundColor: "#000",
+                  },
+                }}
+              >
+                Ir al repositorio
+              </Button>
+            </CardContent>
+          </Card>
         </Box>
       </Container>
     </Box>
