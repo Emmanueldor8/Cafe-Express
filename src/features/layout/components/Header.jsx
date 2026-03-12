@@ -37,8 +37,11 @@ import {
   FAVORITES_STORAGE_EVENT,
 } from "../../view/utils/favorites";
 
+import { getCart, CART_STORAGE_EVENT } from "../../view/utils/card";
+
 export const Header = () => {
-  const [favoritesCount, setFavoritesCount] = useState(getFavoriteIds().length);
+  const [favoritesCount, setFavoritesCount] = useState(0);
+  const [cartCount, setCartCount] = useState(0);
   const [openMenu, setOpenMenu] = useState(false);
 
   useEffect(() => {
@@ -46,10 +49,20 @@ export const Header = () => {
       setFavoritesCount(getFavoriteIds().length);
     };
 
+    const updateCart = () => {
+      setCartCount(getCart().length);
+    };
+
+    // carga inicial
+    updateFavorites();
+    updateCart();
+
     window.addEventListener(FAVORITES_STORAGE_EVENT, updateFavorites);
+    window.addEventListener(CART_STORAGE_EVENT, updateCart);
 
     return () => {
       window.removeEventListener(FAVORITES_STORAGE_EVENT, updateFavorites);
+      window.removeEventListener(CART_STORAGE_EVENT, updateCart);
     };
   }, []);
 
@@ -66,13 +79,15 @@ export const Header = () => {
     <>
       <AppBar position="fixed" sx={{ backgroundColor: brown[400] }}>
         <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
-          
+          {/* MENU MOBILE */}
           <IconButton
             sx={{ display: { md: "none" }, color: "white" }}
             onClick={() => setOpenMenu(true)}
           >
             <MenuIcon />
           </IconButton>
+
+          {/* LOGO */}
           <Typography
             variant="h6"
             sx={{
@@ -82,6 +97,8 @@ export const Header = () => {
           >
             𝐂𝐨𝐟𝐟𝐞 𝐄𝐱𝐩𝐫𝐞𝐬𝐬
           </Typography>
+
+          {/* MENU DESKTOP */}
           <Stack
             direction="row"
             spacing={1}
@@ -119,6 +136,8 @@ export const Header = () => {
               </Button>
             ))}
           </Stack>
+
+          {/* BUSCADOR + CARRITO */}
           <Box
             sx={{
               display: "flex",
@@ -153,21 +172,17 @@ export const Header = () => {
               />
             </Box>
 
-            {/* CART */}
-            <IconButton
-              component={NavLink}
-              to="/cart"
-              sx={{
-                color: "white",
-              }}
-            >
-              <Badge badgeContent={0} color="error">
+            {/* CARRITO */}
+            <IconButton component={NavLink} to="/cart" sx={{ color: "white" }}>
+              <Badge badgeContent={cartCount} color="error">
                 <ShoppingCartIcon />
               </Badge>
             </IconButton>
           </Box>
         </Toolbar>
       </AppBar>
+
+      {/* DRAWER MOBILE */}
       <Drawer anchor="left" open={openMenu} onClose={() => setOpenMenu(false)}>
         <Box sx={{ width: 250 }}>
           <List>
@@ -192,10 +207,28 @@ export const Header = () => {
                 </ListItemButton>
               </ListItem>
             ))}
+
+            {/* CARRITO MOBILE */}
+            <ListItem disablePadding>
+              <ListItemButton
+                component={NavLink}
+                to="/cart"
+                onClick={() => setOpenMenu(false)}
+              >
+                <ListItemIcon>
+                  <Badge badgeContent={cartCount} color="error">
+                    <ShoppingCartIcon />
+                  </Badge>
+                </ListItemIcon>
+
+                <ListItemText primary="Carrito" />
+              </ListItemButton>
+            </ListItem>
           </List>
         </Box>
       </Drawer>
 
+      {/* espacio para no tapar contenido */}
       <Toolbar />
     </>
   );

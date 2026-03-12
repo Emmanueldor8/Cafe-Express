@@ -29,8 +29,10 @@ export const Footer = () => {
               Mi Aplicación
             </Typography>
             <Typography variant="body2">
-              Este es el pie de página de la aplicación. Aquí puedes encontrar
-              información relevante sobre la empresa o el sitio web.
+              Coffee Express es tu tienda en línea de café premium, donde
+              encontrarás los mejores granos seleccionados y bebidas especiales
+              para disfrutar el auténtico sabor del café desde la comodidad de
+              tu hogar.
             </Typography>
           </Box>
           <Box>

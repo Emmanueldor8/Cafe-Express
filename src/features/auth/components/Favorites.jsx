@@ -40,7 +40,7 @@ export const Favorites = () => {
             color: brown[800],
           }}
         >
-          Mis Favoritos ❤️
+          Mis Favoritos 
         </Typography>
 
         {favoriteProducts.length === 0 ? (
